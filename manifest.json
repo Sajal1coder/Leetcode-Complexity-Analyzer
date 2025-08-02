@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "LeetCode Code Analyzer",
+  "version": "1.0",
+  "description": "Analyzes time and space complexity of LeetCode solutions using Tree-sitter",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://leetcode.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "black16.png", 
+        "black32.png", 
+        "black128.png", 
+        "analyzer.js",
+        "libs/tree-sitter/tree-sitter.js",
+      "libs/tree-sitter/*.wasm"],
+      "matches": ["https://leetcode.com/*"]
+    }
+  ],
+  "icons": {
+    "16": "black16.png",
+    "32": "black32.png",
+    "128": "black128.png"
+  }
+}

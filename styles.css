@@ -1,0 +1,86 @@
+/* Glassy Floating Button */
+#complexity-analyzer-btn {
+    position: fixed;
+    right: 20px;
+    top: 50vh;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.08); /* Transparent layer */
+    backdrop-filter: blur(12px) saturate(150%); /* Frosted glass effect */
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.25); /* Soft edge border */
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10000;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.2),
+                0 4px 20px rgba(0, 0, 0, 0.3); /* Inner + outer glass shadows */
+    color: white;
+}
+
+/* Hover - brighten glass */
+#complexity-analyzer-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-50%) scale(1.08);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25),
+                0 6px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Icon inside button */
+#complexity-analyzer-btn .extension-icon {
+    width: 24px;
+    height: 24px;
+    filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.4));
+    transition: transform 0.3s ease;
+}
+
+#complexity-analyzer-btn:hover .extension-icon {
+    transform: scale(1.15);
+}
+
+/* Tooltip (also glassy) */
+#complexity-analyzer-btn .button-text {
+    position: absolute;
+    right: 70px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+}
+
+#complexity-analyzer-btn:hover .button-text {
+    opacity: 1;
+}
+
+/* 🌙 Dark Mode */
+.dark #complexity-analyzer-btn {
+    background: rgba(20, 20, 20, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.1),
+                0 4px 16px rgba(0, 0, 0, 0.6);
+}
+
+.dark #complexity-analyzer-btn:hover {
+    background: rgba(30, 30, 30, 0.6);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.15),
+                0 6px 20px rgba(0, 0, 0, 0.7);
+}
+
+.dark #complexity-analyzer-btn .button-text {
+    background: rgba(0, 0, 0, 0.65);
+}
